@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Buenos días, mi amor | Un amanecer para ti</title>
+  <!-- Google Fonts: tipografía elegante cursiva y sans moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (gratis, para íconos decorativos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none; /* pequeña elegancia, no afecta clics */
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffe6f0 0%, #ffd9e8 25%, #fde2f0 50%, #ffe0f5 75%, #ffd1e0 100%);
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+      animation: fadeInBody 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Fondo con suave amanecer romántico (overlay degradado y nubes) */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(255, 215, 235, 0.4), rgba(255, 200, 220, 0.2));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Animación de entrada suave */
+    @keyframes fadeInBody {
+      0% { opacity: 0; backdrop-filter: blur(4px); }
+      100% { opacity: 1; backdrop-filter: blur(0); }
+    }
+
+    /* Contenedor principal con glassmorphism romántico */
+    .romantic-card {
+      position: relative;
+      z-index: 10;
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 248, 250, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 72px 48px 80px 48px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.6);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      animation: slideUpGlow 1s ease-out;
+    }
+
+    @keyframes slideUpGlow {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+        filter: blur(2px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* Título elegante cursiva */
+    .glowing-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #C2185B, #E91E63, #FF80AB);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 15px rgba(233, 30, 99, 0.2);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+      animation: gentlePulse 2s infinite alternate ease-in-out;
+    }
+
+    @keyframes gentlePulse {
+      0% { text-shadow: 0 2px 12px rgba(233,30,99,0.1); transform: scale(1);}
+      100% { text-shadow: 0 5px 22px rgba(233,30,99,0.3); transform: scale(1.01);}
+    }
+
+    /* Corazón decorativo en título */
+    .title-heart {
+      display: inline-block;
+      animation: heartbeat 1.4s infinite ease;
+      font-size: 3rem;
+      background: none;
+      color: #e84393;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1);}
+      50% { transform: scale(1.12);}
+    }
+
+    /* Mensaje romántico */
+    .romantic-message {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: #5e2a4a;
+      background: rgba(255, 240, 245, 0.7);
+      padding: 1rem 1.5rem;
+      border-radius: 60px;
+      margin: 1rem 0 1.5rem 0;
+      line-height: 1.5;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      font-family: 'Quicksand', sans-serif;
+      letter-spacing: -0.2px;
+    }
+
+    /* Imagen / ilustración romántica (amanecer con pareja silueta) */
+    .romantic-illustration {
+      margin: 1.2rem 0;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 48px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease;
+    }
+
+    .romantic-illustration img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 48px;
+      transition: all 0.5s;
+      display: block;
+    }
+
+    .romantic-illustration:hover {
+      transform: scale(1.01);
+    }
+
+    /* Botón sorpresa principal */
+    .surprise-btn {
+      background: linear-gradient(120deg, #ff6b9d, #ff8eb5);
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      font-family: 'Quicksand', sans-serif;
+      color: white;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 1.2rem 0 0.8rem 0;
+      box-shadow: 0 12px 20px -10px rgba(233, 30, 99, 0.4);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(2px);
+      letter-spacing: 0.5px;
+    }
+
+    .surprise-btn i {
+      font-size: 1.4rem;
+      transition: transform 0.3s;
+    }
+
+    .surprise-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 28px -12px #e84393;
+      background: linear-gradient(120deg, #ff528a, #ff7aa2);
+    }
+
+    .surprise-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* Botón de YouTube (reemplazo del botón de música) */
+    .youtube-btn {
+      background: linear-gradient(135deg, #FF4B2B, #FF416C);
+      border: none;
+      padding: 0.85rem 1.8rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      font-family: 'Quicksand', sans-serif;
+      color: white;
+      border-radius: 60px;
+      cursor: pointer;
+      margin: 0.8rem 0 0.5rem 0;
+      box-shadow: 0 10px 20px -8px rgba(255, 65, 108, 0.5);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(2px);
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      width: auto;
+    }
+
+    .youtube-btn i {
+      font-size: 1.4rem;
+      transition: transform 0.2s;
+    }
+
+    .youtube-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 28px -10px #FF416C;
+      background: linear-gradient(135deg, #ff1e2b, #ff2e5a);
+      gap: 14px;
+    }
+
+    .youtube-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* Mensaje sorpresa oculto */
+    .hidden-surprise {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      background: rgba(255, 223, 235, 0.7);
+      border-radius: 60px;
+      margin-top: 0.5rem;
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
+
+    .hidden-surprise.show {
+      max-height: 180px;
+      opacity: 1;
+      padding: 1rem 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .surprise-text {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #b13e6b;
+      font-family: 'Dancing Script', cursive;
+      background: rgba(255,255,245,0.5);
+      border-radius: 40px;
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .surprise-text i {
+      margin-right: 8px;
+      color: #e84393;
+    }
+
+    /* Contenedor de corazones flotantes (animación) */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0.7;
+      animation: floatHeart linear infinite;
+      color: #ff99bb;
+      text-shadow: 0 0 5px #ffc0d0;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-20vh) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Efecto de brillo sutil en todo el card */
+    .glow-effect {
+      position: relative;
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      .romantic-card {
+        padding: 1.5rem;
+      }
+      .glowing-title {
+        font-size: 2.4rem;
+      }
+      .romantic-message {
+        font-size: 1.1rem;
+      }
+      .surprise-btn {
+        font-size: 1.1rem;
+        padding: 0.8rem 1.6rem;
+      }
+      .youtube-btn {
+        font-size: 0.95rem;
+        padding: 0.7rem 1.4rem;
+      }
+    }
+
+    footer {
+      font-size: 0.7rem;
+      margin-top: 1.5rem;
+      opacity: 0.7;
+      font-family: monospace;
+      color: #b16e8a;
+    }
+
+    /* pequeña animación de pulso para el botón youtube */
+    @keyframes gentleRing {
+      0% { box-shadow: 0 0 0 0 rgba(255, 75, 43, 0.4);}
+      100% { box-shadow: 0 0 0 8px rgba(255, 75, 43, 0);}
+    }
+    .youtube-btn {
+      animation: gentleRing 2s infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contenedor de corazones flotantes (animación suave) -->
+  <div class="floating-hearts" id="heartContainer"></div>
+
+  <!-- Tarjeta principal romántica -->
+  <div class="romantic-card">
+    <h1 class="glowing-title">
+      Buenos días, mi amor 
+      <span class="title-heart">❤️</span>
+    </h1>
+    
+    <div class="romantic-message">
+      “Que tu día esté lleno de sonrisas, paz y mucho amor. 
+      <br>Eres lo más bonito que me pasó.”
+    </div>
+
+    <!-- Ilustración romántica: amanecer con pareja y flores (imagen de Pexels, licencia libre) -->
+    <div class="romantic-illustration">
+      <img src="4.jpeg" 
+           alt="Pareja mirando el amanecer romántico"
+           loading="eager">
+    </div>
+
+    <!-- Botón interactivo sorpresa -->
+    <button class="surprise-btn" id="surpriseBtn">
+      <i class="fas fa-envelope-open-text"></i> Haz clic para una sorpresa 💌
+    </button>
+
+    <!-- Contenedor mensaje sorpresa oculto -->
+    <div id="surpriseMessage" class="hidden-surprise">
+      <div class="surprise-text">
+        <i class="fas fa-heart" style="animation: heartbeat 1s infinite;"></i> 
+        Te amo mucho, que tengas un día increíble 💕
+        <i class="fas fa-heart" style="animation: heartbeat 1s infinite;"></i>
+      </div>
+    </div>
+
+    <!-- NUEVO BOTÓN: Enlace a YouTube (canción romántica) -->
+    <a href="https://youtu.be/uZO-P4ukFxE?si=hz0o6ZiKVjConVZ5" target="_blank" rel="noopener noreferrer" class="youtube-btn" id="youtubeLinkBtn">
+      <i class="fab fa-youtube"></i> Escuchar canción romántica 🎶
+    </a>
+
+    <footer>✨ cada amanecer es más bonito contigo ✨</footer>
+  </div>
+
+  <script>
+    // ========== CORAZONES FLOTANTES (fondo romántico) ==========
+    function createFloatingHearts() {
+      const container = document.getElementById('heartContainer');
+      const numberOfHearts = 38;
+      for (let i = 0; i < numberOfHearts; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = ['❤️', '💖', '💕', '💗', '💓', '🌸', '🌹', '💘'][Math.floor(Math.random() * 7)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = 5 + Math.random() * 9 + 's';
+        heart.style.animationDelay = Math.random() * 12 + 's';
+        heart.style.fontSize = 0.8 + Math.random() * 1.5 + 'rem';
+        heart.style.opacity = 0.3 + Math.random() * 0.5;
+        heart.style.filter = 'blur(0.4px)';
+        container.appendChild(heart);
+      }
+    }
+    
+    // Mantener cantidad estable de corazones flotando
+    function maintainHearts() {
+      setInterval(() => {
+        const container = document.getElementById('heartContainer');
+        if(container && container.children.length < 42) {
+          const addHeart = document.createElement('div');
+          addHeart.classList.add('heart');
+          addHeart.innerHTML = ['❤️', '💖', '💕', '💗', '💘', '🌸'][Math.floor(Math.random() * 5)];
+          addHeart.style.left = Math.random() * 100 + '%';
+          addHeart.style.animationDuration = 5 + Math.random() * 10 + 's';
+          addHeart.style.fontSize = 0.8 + Math.random() * 1.3 + 'rem';
+          container.appendChild(addHeart);
+          setTimeout(() => addHeart.remove(), 15000);
+        }
+      }, 3200);
+    }
+
+    // ========== SORPRESA INTERACTIVA CON MENSAJE + EFECTOS ==========
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const surpriseDiv = document.getElementById('surpriseMessage');
+    
+    // Función para crear explosión de corazones al hacer clic
+    function createBurstHearts() {
+      for (let i = 0; i < 28; i++) {
+        const burstHeart = document.createElement('div');
+        burstHeart.classList.add('heart');
+        burstHeart.innerHTML = ['❤️', '💖', '💕', '💘', '💝', '✨', '💗'][Math.floor(Math.random() * 6)];
+        burstHeart.style.position = 'fixed';
+        burstHeart.style.left = (Math.random() * 100) + '%';
+        burstHeart.style.bottom = '0px';
+        burstHeart.style.fontSize = 1 + Math.random() * 1.8 + 'rem';
+        burstHeart.style.animation = 'floatHeart 2.5s ease-out forwards';
+        burstHeart.style.opacity = '0.9';
+        burstHeart.style.pointerEvents = 'none';
+        burstHeart.style.zIndex = '9999';
+        document.body.appendChild(burstHeart);
+        setTimeout(() => burstHeart.remove(), 2600);
+      }
+    }
+    
+    surpriseBtn.addEventListener('click', () => {
+      // Mostrar mensaje sorpresa (si ya estaba visible igual se asegura que se vea)
+      if (!surpriseDiv.classList.contains('show')) {
+        surpriseDiv.classList.add('show');
+      } else {
+        // si está abierto, podemos hacer un pequeño efecto extra pero no lo cerramos
+        // Para mayor romanticismo, lo dejamos visible y añadimos más magia
+        surpriseDiv.style.transform = 'scale(1.01)';
+        setTimeout(() => { if(surpriseDiv) surpriseDiv.style.transform = ''; }, 300);
+      }
+      // Lluvia de corazones efímera
+      createBurstHearts();
+      // Efecto visual en botón
+      surpriseBtn.style.transform = 'scale(0.96)';
+      setTimeout(() => {
+        surpriseBtn.style.transform = '';
+      }, 160);
+      
+      // Destello romántico suave en toda la pantalla
+      const flashOverlay = document.createElement('div');
+      flashOverlay.style.position = 'fixed';
+      flashOverlay.style.top = 0;
+      flashOverlay.style.left = 0;
+      flashOverlay.style.width = '100%';
+      flashOverlay.style.height = '100%';
+      flashOverlay.style.backgroundColor = '#ffb7c5';
+      flashOverlay.style.opacity = '0.2';
+      flashOverlay.style.pointerEvents = 'none';
+      flashOverlay.style.zIndex = '999';
+      flashOverlay.style.transition = 'opacity 0.7s ease';
+      document.body.appendChild(flashOverlay);
+      setTimeout(() => {
+        flashOverlay.style.opacity = '0';
+        setTimeout(() => flashOverlay.remove(), 800);
+      }, 120);
+      
+      // Opcional: pequeña vibración en el título
+      const title = document.querySelector('.glowing-title');
+      title.style.transform = 'scale(1.01)';
+      setTimeout(() => { if(title) title.style.transform = ''; }, 200);
+    });
+    
+    // Pequeño feedback hover para el botón youtube ya tiene, pero añadimos efecto adicional
+    const youtubeBtn = document.getElementById('youtubeLinkBtn');
+    youtubeBtn.addEventListener('click', (e) => {
+      // No interrumpimos el enlace, solo añadimos un efecto visual extra de corazones
+      createBurstHearts();
+      // Se abrirá en otra pestaña (target _blank)
+    });
+    
+    // ========== IMAGEN FALLBACK SI NO CARGA ==========
+    const romanticImg = document.querySelector('.romantic-illustration img');
+    if(romanticImg) {
+      romanticImg.onerror = () => {
+        romanticImg.src = 'https://via.placeholder.com/800x400/f8cdda/ffffff?text=✨+Amanecer+de+Amor+✨';
+        romanticImg.style.objectFit = 'cover';
+      };
+    }
+    
+    // ========== INICIALIZACIÓN CON ANIMACIONES SUAVES ==========
+    window.addEventListener('load', () => {
+      createFloatingHearts();
+      maintainHearts();
+      // Añadir clase sutil de aparición para la tarjeta (ya tiene keyframes)
+      const card = document.querySelector('.romantic-card');
+      card.style.animation = 'slideUpGlow 1s ease-out';
+      
+      // Efecto adicional: hacer que la imagen aparezca con un pequeño desvanecimiento
+      if(romanticImg) {
+        romanticImg.style.opacity = '0';
+        romanticImg.style.transition = 'opacity 0.8s ease';
+        setTimeout(() => {
+          if(romanticImg) romanticImg.style.opacity = '1';
+        }, 200);
+      }
+      
+      // Aseguramos que el botón de YouTube tenga un tooltip suave
+      youtubeBtn.setAttribute('title', 'Abrir canción romántica en YouTube 💖');
+      
+      // Mensaje sorpresa: si se quiere mostrar con doble clic, pero queda mejor solo con clic único
+      // Prevenir que el enlace de youtube cierre accidentalmente la sorpresa? no interfiere.
+    });
+    
+    // ========== REFUERZO ROMÁNTICO: más corazones al cargar y al hacer scroll o interacción ==========
+    // Generar algunos corazones dinámicos adicionales cada cierto tiempo
+    setInterval(() => {
+      const extraHeart = document.createElement('div');
+      extraHeart.classList.add('heart');
+      extraHeart.innerHTML = '💖';
+      extraHeart.style.left = Math.random() * 100 + '%';
+      extraHeart.style.animationDuration = 6 + Math.random() * 8 + 's';
+      extraHeart.style.fontSize = 0.9 + Math.random() * 1.2 + 'rem';
+      extraHeart.style.opacity = 0.5;
+      document.getElementById('heartContainer')?.appendChild(extraHeart);
+      setTimeout(() => extraHeart.remove(), 14000);
+    }, 4500);
+    
+    // Pequeño efecto al pasar el mouse por el botón youtube: brillo y movimiento
+    youtubeBtn.addEventListener('mouseenter', () => {
+      youtubeBtn.style.gap = '16px';
+    });
+    youtubeBtn.addEventListener('mouseleave', () => {
+      youtubeBtn.style.gap = '12px';
+    });
+    
+    // Si se desea que el mensaje sorpresa se despliegue una sola vez y no se oculte, 
+    // pero manejamos que si se vuelve a hacer clic, no se cierra (solo más corazones)
+    // Así es más agradable: una vez aparece, permanece visible.
+    // Pero si por algún motivo el usuario quiere reabrirlo? está bien.
+    // El mensaje tiene un diseño elegante y no interrumpe.
+    
+    // También agregamos un efecto de ondulación en el botón sorpresa al hacer clic (mejora táctil)
+    surpriseBtn.addEventListener('mousedown', () => {
+      surpriseBtn.style.transform = 'scale(0.96)';
+    });
+    surpriseBtn.addEventListener('mouseup', () => {
+      surpriseBtn.style.transform = '';
+    });
+    surpriseBtn.addEventListener('mouseleave', () => {
+      surpriseBtn.style.transform = '';
+    });
+    
+    // Para dar más calidez: cambiar el color del botón youtube si se abre en nueva pestaña (sin pérdida)
+    // Añadimos un mensaje de consola amigable pero sin interferir.
+    console.log("%c✨ Buenos días, amor ✨ - Disfruta esta página especial 💕", "color: #e84393; font-size: 14px; font-family: monospace;");
+  </script>
+</body>
+</html>
